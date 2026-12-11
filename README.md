@@ -1,5 +1,10 @@
 # MarketMicrostructureML
 
+![Automated Tests](https://github.com/swastikad-kgp/MarketMicrostructureML/actions/workflows/tests.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.11-orange)
+![Dataset](https://img.shields.io/badge/Dataset-FI--2010-blue)
+
 A machine learning research project investigating short-term
 price movement prediction using limit order book data.
 
@@ -155,16 +160,37 @@ across successive observations.
 
 ```mermaid
 flowchart TD
-    A[100 x 40 Order Book Sequence]
-    A --> B[Convolutional Feature Extraction]
-    B --> C[Batch Normalization and Leaky ReLU]
-    C --> D[64-Dimensional Feature Sequence]
-    D --> E[Two-Layer LSTM]
-    E --> F[Dropout]
-    F --> G[Fully Connected Layer]
-    G --> H[Three Class Logits]
-    H --> I[Softmax Probabilities]
+    A["Input: 100 snapshots × 40 features"]
+    B["Reshape: B × 1 × 100 × 40"]
+    C["Conv2D: 16 channels, kernel 1×2<br/>B × 16 × 100 × 20"]
+    D["Conv2D: 32 channels, kernel 1×2<br/>B × 32 × 100 × 10"]
+    E["Temporal Conv2D: kernel 3×1<br/>B × 32 × 100 × 10"]
+    F["Feature aggregation: kernel 1×10<br/>B × 64 × 100 × 1"]
+    G["Reshape: B × 100 × 64"]
+    H["Two-layer LSTM<br/>Hidden size: 64"]
+    I["Final time step + Dropout 0.2"]
+    J["Linear layer: 64 → 3"]
+    K["Softmax during inference"]
+    L["Up / Stationary / Down"]
+
+    A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K --> L
+
+    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef conv fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef recurrent fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef output fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+
+    class A,B input
+    class C,D,E,F conv
+    class G,H,I recurrent
+    class J,K,L output
 ```
+
+Each convolutional layer is followed by batch normalization
+and LeakyReLU activation (negative slope = 0.01).
+
+B denotes the batch size. The model contains 91,795
+trainable parameters.
 
 Trainable parameters: 91,795
 
@@ -553,3 +579,31 @@ Indian Institute of Technology Kharagpur
 A personal research and learning project exploring machine learning,
 quantitative finance and market microstructure through experimental
 modelling and empirical evaluation.
+
+## Pretrained Model Inference
+
+Run a demonstration using the included trained checkpoints:
+
+```bash
+python src/inference_demo.py
+```
+
+Select a different prediction horizon:
+
+```bash
+python src/inference_demo.py --horizon 100
+```
+
+Supply a custom NumPy input:
+
+```bash
+python src/inference_demo.py --input sample.npy
+```
+
+Custom inputs must contain 100 consecutive order book snapshots
+with 40 features each, using the same feature ordering and
+normalization convention as the training dataset.
+
+The default demonstration uses synthetic input to verify
+checkpoint loading and inference functionality. Its predictions
+are not intended as trading signals.
