@@ -570,15 +570,6 @@ simplified architecture inspired by convolutional and
 recurrent approaches to limit order book modelling,
 rather than an exact reproduction of DeepLOB.
 
-## Author
-
-Swastika Dash
-
-Indian Institute of Technology Kharagpur
-
-A personal research and learning project exploring machine learning,
-quantitative finance and market microstructure through experimental
-modelling and empirical evaluation.
 
 ## Pretrained Model Inference
 
@@ -607,3 +598,13 @@ normalization convention as the training dataset.
 The default demonstration uses synthetic input to verify
 checkpoint loading and inference functionality. Its predictions
 are not intended as trading signals.
+
+## Author
+
+Swastika Dash
+
+Indian Institute of Technology Kharagpur
+
+A personal research and learning project exploring machine learning,
+quantitative finance and market microstructure through experimental
+modelling and empirical evaluation.
