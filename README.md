@@ -53,6 +53,13 @@ The original dataset is not redistributed in this repository.
 Trained model artifacts and experimental results are provided
 to support reproducibility.
 
+- Dataset license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Rights holder: BigDataFinance
+
+This project uses the first 40 order book features from the
+NoAuction ZScore dataset, with sliding-window preprocessing
+and zero-based class labels for model training.
+
 ### Input Features
 
 Each observation contains 40 selected order book features:
