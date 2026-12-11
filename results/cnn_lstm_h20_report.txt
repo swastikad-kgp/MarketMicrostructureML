@@ -1,0 +1,18 @@
+Best epoch: 3
+Accuracy: 0.745391
+Macro F1: 0.650717
+
+              precision    recall  f1-score   support
+
+          Up       0.56      0.56      0.56     10208
+      Stable       0.83      0.85      0.84     36203
+        Down       0.58      0.52      0.55      8968
+
+    accuracy                           0.75     55379
+   macro avg       0.66      0.65      0.65     55379
+weighted avg       0.74      0.75      0.74     55379
+
+Confusion matrix:
+[[ 5730  3256  1222]
+ [ 3103 30863  2237]
+ [ 1359  2923  4686]]

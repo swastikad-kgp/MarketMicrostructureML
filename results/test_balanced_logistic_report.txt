@@ -1,0 +1,14 @@
+              precision    recall  f1-score   support
+
+          Up       0.21      0.36      0.27      7777
+      Stable       0.78      0.52      0.62     36639
+        Down       0.21      0.41      0.28      7657
+
+    accuracy                           0.48     52073
+   macro avg       0.40      0.43      0.39     52073
+weighted avg       0.61      0.48      0.52     52073
+
+Confusion matrix:
+[[ 2815  2817  2145]
+ [ 8468 18912  9259]
+ [ 2001  2542  3114]]
