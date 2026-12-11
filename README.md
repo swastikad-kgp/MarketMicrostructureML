@@ -599,6 +599,13 @@ The default demonstration uses synthetic input to verify
 checkpoint loading and inference functionality. Its predictions
 are not intended as trading signals.
 
+## License
+
+The project source code is licensed under the [MIT License](LICENSE).
+
+The FI-2010 dataset is separately licensed under CC BY 4.0.
+See the Dataset section for attribution and source information.
+
 ## Author
 
 Swastika Dash
